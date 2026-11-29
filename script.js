@@ -70,3 +70,35 @@ document.addEventListener("DOMContentLoaded", function () {
   overlay.addEventListener('click',e=>{if(e.target===overlay)shut()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('cmadd-open'))shut()});
 })();
+
+
+/* CMADD2 live shop status — India local time, open 10 AM to 8 PM */
+(function(){
+  function updateShopHours(){
+    const status=document.getElementById('shopHoursStatus');
+    const indicator=document.getElementById('shopHoursIndicator');
+    if(!status || !indicator) return;
+    const parts=new Intl.DateTimeFormat('en-GB',{
+      timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).formatToParts(new Date());
+    const hour=Number(parts.find(p=>p.type==='hour').value);
+    const minute=Number(parts.find(p=>p.type==='minute').value);
+    const now=hour*60+minute;
+    const isOpen=now>=600 && now<1200;
+    if(isOpen){
+      status.textContent='OPEN NOW';
+      status.setAttribute('aria-label','Shop is open now');
+      indicator.classList.add('is-open');
+      indicator.classList.remove('is-closed');
+    }else{
+      status.textContent='CLOSED NOW';
+      status.setAttribute('aria-label','Shop is closed now');
+      indicator.classList.add('is-closed');
+      indicator.classList.remove('is-open');
+    }
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    updateShopHours();
+    window.setInterval(updateShopHours,60000);
+  });
+})();
