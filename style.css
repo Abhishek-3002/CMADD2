@@ -304,3 +304,13 @@ footer {
         flex-direction: column;
     }
 }
+
+/* Live shop opening-hours strip */
+.shop-hours-bar{min-height:42px;padding:9px 5%;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#f5f9ff;border-bottom:1px solid #e2ebf5;color:#29445b;font-size:13px;font-weight:650;text-align:center}
+.shop-hours-bar strong{font-size:12px;letter-spacing:.6px;color:#b42318}
+.shop-hours-indicator{width:9px;height:9px;border-radius:50%;background:#98a2b3;box-shadow:0 0 0 4px #98a2b322}
+.shop-hours-indicator.is-open{background:#16a34a;box-shadow:0 0 0 4px #16a34a22}
+.shop-hours-indicator.is-closed{background:#dc2626;box-shadow:0 0 0 4px #dc262622}
+.shop-hours-bar:has(.shop-hours-indicator.is-open) strong{color:#15803d}
+.shop-hours-divider{color:#a7b4c2}
+@media(max-width:520px){.shop-hours-bar{gap:7px;padding:9px 10px;font-size:12px}.shop-hours-bar strong{font-size:11px}}
