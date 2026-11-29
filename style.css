@@ -314,3 +314,56 @@ footer {
 .shop-hours-bar:has(.shop-hours-indicator.is-open) strong{color:#15803d}
 .shop-hours-divider{color:#a7b4c2}
 @media(max-width:520px){.shop-hours-bar{gap:7px;padding:9px 10px;font-size:12px}.shop-hours-bar strong{font-size:11px}}
+
+
+/* Large, prominent OPEN / CLOSED shop status */
+.shop-hours-bar{
+  min-height:104px;
+  padding:18px 16px;
+  flex-direction:column;
+  gap:5px;
+  background:#f0fdf4;
+  border:2px solid #86efac;
+  border-radius:16px;
+  margin:12px auto;
+  width:calc(100% - 28px);
+  max-width:1180px;
+  box-shadow:0 8px 24px #14532d12;
+}
+.shop-hours-bar strong{
+  font-size:clamp(30px,6vw,44px);
+  line-height:1.05;
+  letter-spacing:1.5px;
+  color:#15803d;
+  font-weight:900;
+}
+.shop-hours-indicator{width:13px;height:13px}
+.shop-hours-bar:has(.shop-hours-indicator.is-open){
+  background:#f0fdf4;
+  border-color:#86efac;
+}
+.shop-hours-bar:has(.shop-hours-indicator.is-open) strong{color:#15803d}
+.shop-hours-bar:has(.shop-hours-indicator.is-closed){
+  background:#fef2f2;
+  border-color:#fca5a5;
+}
+.shop-hours-bar:has(.shop-hours-indicator.is-closed) strong{color:#dc2626}
+.shop-hours-bar:has(.shop-hours-indicator.is-closed) .shop-hours-indicator{
+  background:#dc2626;
+  box-shadow:0 0 0 5px #dc262622;
+}
+.shop-hours-bar:has(.shop-hours-indicator.is-open) .shop-hours-indicator{
+  background:#16a34a;
+  box-shadow:0 0 0 5px #16a34a22;
+}
+.shop-hours-divider{display:none}
+.shop-hours-bar span:last-child{
+  font-size:14px;
+  font-weight:700;
+  color:#526579;
+}
+@media(max-width:520px){
+  .shop-hours-bar{min-height:96px;padding:15px 10px;gap:6px}
+  .shop-hours-bar strong{font-size:34px}
+  .shop-hours-bar span:last-child{font-size:13px}
+}
