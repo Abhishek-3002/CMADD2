@@ -77,7 +77,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateShopHours(){
     const status=document.getElementById('shopHoursStatus');
     const indicator=document.getElementById('shopHoursIndicator');
-    if(!status || !indicator) return;
+    const bar=document.getElementById('cmaddShopHoursBar');
+    if(!status || !indicator || !bar) return;
     const parts=new Intl.DateTimeFormat('en-GB',{
       timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
     }).formatToParts(new Date());
@@ -87,11 +88,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const isOpen=now>=600 && now<1200;
     if(isOpen){
       status.textContent='OPEN NOW';
+      status.style.color='#15803d';
+      bar.style.background='#f0fdf4';bar.style.borderColor='#86efac';
+      indicator.style.background='#16a34a';indicator.style.boxShadow='0 0 0 5px #16a34a22';
       status.setAttribute('aria-label','Shop is open now');
       indicator.classList.add('is-open');
       indicator.classList.remove('is-closed');
     }else{
       status.textContent='CLOSED NOW';
+      status.style.color='#dc2626';
+      bar.style.background='#fef2f2';bar.style.borderColor='#fca5a5';
+      indicator.style.background='#dc2626';indicator.style.boxShadow='0 0 0 5px #dc262622';
       status.setAttribute('aria-label','Shop is closed now');
       indicator.classList.add('is-closed');
       indicator.classList.remove('is-open');
