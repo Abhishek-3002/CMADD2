@@ -31,6 +31,26 @@ try{
    });hero?.insertAdjacentElement('afterend',section)
   }
  }
+ // Add a direct Order Now action to every product card. Existing Add to Cart remains available for multi-item orders.
+ document.querySelectorAll('.product').forEach(card=>{
+  if(card.querySelector('.cmadd-order-now'))return;
+  const info=card.querySelector('.info');if(!info)return;
+  const button=el('button','Order Now','cmadd-order-now');
+  button.type='button';
+  button.style.cssText='width:100%;margin-top:8px;padding:11px;border:0;border-radius:9px;background:#16a085;color:#fff;font-weight:800;cursor:pointer';
+  button.addEventListener('click',()=>{
+   const name=(card.querySelector('h3')?.textContent||'').trim();
+   const quantity=Math.max(1,Number(card.querySelector('.qtyrow span')?.textContent)||1);
+   if(!name)return;
+   cart[name]=(Number(cart[name])||0)+quantity;
+   if(typeof saveCart==='function')saveCart();
+   if(typeof updateCount==='function')updateCount();
+   if(typeof renderCart==='function')renderCart();
+   if(typeof createOrder==='function')createOrder();
+  });
+  const add=info.querySelector('.add');
+  if(add)add.insertAdjacentElement('afterend',button);else info.append(button);
+ });
  if(typeof updateCount==='function')updateCount();if(typeof renderCart==='function')renderCart();
 }catch(e){console.warn('CMADD2 live catalog unavailable:',e.message)}
 })();
