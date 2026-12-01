@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b5d">
-<title>Join CMADD | Medical Store Registration</title>
+<title>Connect CMADD | Medical Store Registration</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion-theme.css?v=5">
 <style>
@@ -28,14 +28,14 @@
 <body>
 <header class="header">
   <a class="logo" href="index.html" style="text-decoration:none">Choudhary Medical<br><span>and Drug Distributors</span></a>
-  <nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="join.html" aria-current="page">Join CMADD</a><a href="contact.html">Contact</a></nav>
+  <nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="join.html" aria-current="page">Connect CMADD</a><a href="contact.html">Contact</a></nav>
   <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
 </header>
 <main class="join-section">
   <section class="join-card">
     <span class="join-eyebrow">MEDICAL STORE PARTNER REGISTRATION</span>
     <h1>🤝 Join CMADD</h1>
-    <p>CMADD ke saath business partner banne ke liye neeche apni details bharein. Submit karne par WhatsApp par registration message ready ho jayega.</p>
+    <p>CMADD se connect hone ke liye neeche apni details bharein. Details submit karne ke baad aapko confirmation aur apni details ka white card dikhega; phir WhatsApp par share kar sakenge.</p>
     <form id="joinCmaddForm">
       <div class="join-grid">
         <div class="join-field"><label for="joinName">Name *</label><input id="joinName" name="name" autocomplete="name" required maxlength="80" placeholder="Your full name"></div>
@@ -45,31 +45,73 @@
         <div class="join-field"><label for="joinPin">PIN Code *</label><input id="joinPin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code"></div>
         <div class="join-field"><label for="joinEmail">Email (Optional)</label><input id="joinEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="your@email.com (optional)"></div>
       </div>
-      <button class="join-submit" type="submit">Send Registration on WhatsApp →</button>
-      <p class="join-note">WhatsApp will open to 8000540156 with your details. Press Send in WhatsApp to submit your registration.</p>
+      <button class="join-submit" type="submit">Connect CMADD →</button>
+      <p class="join-note">Details submit karne ke baad confirmation card milega. WhatsApp par bhejne ke liye Share button dabayein.</p>
     </form>
   </section>
-</main>
+</main>\n
+<style>
+#connectSuccess{display:none;position:fixed;inset:0;z-index:999999;background:rgba(8,25,45,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#connectSuccess.show{display:flex;animation:connectFade .22s ease both}
+.connect-white-card{width:min(100%,520px);max-height:92vh;overflow:auto;background:#fff;border:1px solid #e5edf3;border-radius:24px;padding:clamp(22px,5vw,34px);box-shadow:0 24px 80px #0004;color:#173047}
+.connect-status{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:#dcfce7;color:#15803d;font-size:34px;font-weight:900}
+.connect-white-card h2{text-align:center;color:#123b5d;font-size:clamp(24px,5vw,32px);margin:8px 0}
+.connect-lead{text-align:center;color:#64748b;line-height:1.55;margin:0 0 18px}
+.connect-details{border:1px solid #e3eaf0;border-radius:15px;background:#fbfdff;padding:15px}
+.connect-detail{display:grid;grid-template-columns: minmax(105px,.8fr) 1.2fr;gap:10px;padding:10px 0;border-bottom:1px solid #e9eff4;font-size:14px;overflow-wrap:anywhere}
+.connect-detail:last-child{border-bottom:0}.connect-detail b{color:#526579}.connect-detail span{color:#173047;font-weight:650}
+.connect-share{width:100%;margin-top:18px;padding:15px;border:0;border-radius:13px;background:#16a34a;color:white;font-size:16px;font-weight:850;cursor:pointer}
+.connect-close{display:block;margin:12px auto 0;padding:10px 16px;border:0;background:transparent;color:#64748b;font-weight:700;cursor:pointer}
+@keyframes connectFade{from{opacity:0}to{opacity:1}}
+@media(max-width:420px){.connect-detail{grid-template-columns:1fr;gap:3px;padding:9px 0}}
+</style>
+<section id="connectSuccess" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+ <div class="connect-white-card">
+  <div class="connect-status" aria-hidden="true">✓</div>
+  <h2 id="connectTitle">CONNECTED TO CMADD!</h2>
+  <p class="connect-lead">Aapki details taiyar hain. Neeche apni details check karein aur WhatsApp par share karein.</p>
+  <div class="connect-details" id="connectDetails"></div>
+  <button type="button" class="connect-share" id="connectShare">🟢 Share on WhatsApp</button>
+  <button type="button" class="connect-close" id="connectClose">Close</button>
+ </div>
+</section>
+
 <footer><div class="footer-content"><div><h3>Choudhary Medical and Drug Distributors</h3><p>Pugal Phanta Bus Stand ke Samne, Bikaner</p></div><div><h4>Contact</h4><p>8000540156</p><p>choudharydistributors2024@gmail.com</p></div></div><div class="copyright">© 2026 Choudhary Medical and Drug Distributors. All Rights Reserved.</div></footer>
 <script src="script.js"></script>
 <script>
+let connectWhatsappUrl='';
 document.getElementById('joinCmaddForm').addEventListener('submit',function(event){
   event.preventDefault();
   if(!this.reportValidity()) return;
   const data=new FormData(this);
-  const message=[
-    '🤝 *NEW CMADD PARTNER REGISTRATION*','',
-    '*Name:* '+String(data.get('name')).trim(),
-    '*Mobile Number:* '+String(data.get('number')).trim(),
-    '*Medical Name:* '+String(data.get('medical')).trim(),
-    '*Address:* '+String(data.get('address')).trim(),
-    '*PIN Code:* '+String(data.get('pin')).trim(),
-    '*Email:* '+(String(data.get('email')||'').trim()||'Not provided'),
-    '',
-    'Please contact me regarding CMADD joining.',
-    'Sent from CMADD website.'
-  ].join('\n');
-  window.location.href='https://wa.me/918000540156?text='+encodeURIComponent(message);
+  const details=[
+    ['Name',String(data.get('name')).trim()],
+    ['Mobile Number',String(data.get('number')).trim()],
+    ['Medical Name',String(data.get('medical')).trim()],
+    ['Address',String(data.get('address')).trim()],
+    ['PIN Code',String(data.get('pin')).trim()],
+    ['Email',String(data.get('email')||'').trim()||'Not provided']
+  ];
+  document.getElementById('connectDetails').replaceChildren();
+  details.forEach(([label,value])=>{
+    const row=document.createElement('div');row.className='connect-detail';
+    const key=document.createElement('b');key.textContent=label;
+    const val=document.createElement('span');val.textContent=value;
+    row.append(key,val);document.getElementById('connectDetails').append(row);
+  });
+  const message=['🤝 *NEW CMADD PARTNER REGISTRATION*','',...details.map(([label,value])=>'*'+label+':* '+value),'','Please contact me regarding CMADD joining.','Sent from CMADD website.'].join('\\n');
+  connectWhatsappUrl='https://wa.me/918000540156?text='+encodeURIComponent(message);
+  document.getElementById('connectSuccess').classList.add('show');
+  document.body.style.overflow='hidden';
+});
+document.getElementById('connectShare').addEventListener('click',()=>{
+  if(connectWhatsappUrl) window.open(connectWhatsappUrl,'_blank','noopener,noreferrer');
+});
+document.getElementById('connectClose').addEventListener('click',()=>{
+  document.getElementById('connectSuccess').classList.remove('show');document.body.style.overflow='';
+});
+document.getElementById('connectSuccess').addEventListener('click',event=>{
+  if(event.target.id==='connectSuccess'){event.currentTarget.classList.remove('show');document.body.style.overflow='';}
 });
 </script>
 </body>
