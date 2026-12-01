@@ -43,7 +43,7 @@
         <div class="join-field full"><label for="joinMedical">Medical Name *</label><input id="joinMedical" name="medical" required maxlength="120" placeholder="Medical store / business name"></div>
         <div class="join-field full"><label for="joinAddress">Full Address *</label><textarea id="joinAddress" name="address" required maxlength="300" placeholder="Shop address, area, city and landmark"></textarea></div>
         <div class="join-field"><label for="joinPin">PIN Code *</label><input id="joinPin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code"></div>
-        <div class="join-field"><label for="joinEmail">Email *</label><input id="joinEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="your@email.com"></div>
+        <div class="join-field"><label for="joinEmail">Email (Optional)</label><input id="joinEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="your@email.com (optional)"></div>
       </div>
       <button class="join-submit" type="submit">Send Registration on WhatsApp →</button>
       <p class="join-note">WhatsApp will open to 8000540156 with your details. Press Send in WhatsApp to submit your registration.</p>
@@ -64,7 +64,7 @@ document.getElementById('joinCmaddForm').addEventListener('submit',function(even
     '*Medical Name:* '+String(data.get('medical')).trim(),
     '*Address:* '+String(data.get('address')).trim(),
     '*PIN Code:* '+String(data.get('pin')).trim(),
-    '*Email:* '+String(data.get('email')).trim(),
+    '*Email:* '+(String(data.get('email')||'').trim()||'Not provided'),
     '',
     'Please contact me regarding CMADD joining.',
     'Sent from CMADD website.'
