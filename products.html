@@ -1753,24 +1753,21 @@ function renderCart(){
  });
 }
 function clearCart(){cart={};saveCart();updateCount();renderCart();}
-function makeEnquiryId(){return 'ENQ-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();}
 function sendWhatsApp(){
  const items=Object.entries(cart).filter(([n,q])=>Number(q)>0);
  if(!items.length){alert('Cart khaali hai. Pehle product add karein.');return;}
- const enquiryId=makeEnquiryId();
  const lines=items.map(([name,q],i)=>`${i+1}. ${name} × ${q}`).join('\n');
- const msg='📦 *CMADD2 PRODUCT ENQUIRY*\n*Enquiry ID:* '+enquiryId+'\n\n*Shop/Business:* Choudhary Medical and Drug Distributors\n*Products & Quantity:*\n'+lines+'\n\nKripya availability, pack size aur applicable rate confirm karein.\nThank you.';
+ const msg='📦 *CMADD2 PRODUCT ENQUIRY*\n\n*Shop/Business:* Choudhary Medical and Drug Distributors\n*Products & Quantity:*\n'+lines+'\n\nKripya availability, pack size aur applicable rate confirm karein.\nThank you.';
  const url='https://wa.me/918000540156?text='+encodeURIComponent(msg);
  const win=window.open(url,'_blank','noopener,noreferrer');
  if(!win) location.href=url;
- try{localStorage.setItem('cmadd2-last-enquiry',JSON.stringify({id:enquiryId,items,created_at:new Date().toISOString()}));}catch(e){}
 }
 
 function createOrder(){
  const items=Object.entries(cart).filter(([n,q])=>Number(q)>0);
  if(!items.length){alert('Please add a product to your cart first.');return;}
  const details=items.map(([name,q])=>name+' — '+q+' unit(s)').join('\n');
- location.href='create-order.html?items='+encodeURIComponent(details)+'&enquiryId='+encodeURIComponent(makeEnquiryId());
+ location.href='create-order.html?items='+encodeURIComponent(details);
 }
 
 function searchProducts(){
@@ -1780,13 +1777,6 @@ function searchProducts(){
   });
 }
 
-const cmaddVisitorKey='cmadd-visitor-key';
-let cmaddVisitor=localStorage.getItem(cmaddVisitorKey);
-const cmaddReturning=!!cmaddVisitor;
-if(!cmaddVisitor){cmaddVisitor=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem(cmaddVisitorKey,cmaddVisitor)}
-function cmaddTrack(eventType,detail=''){fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorKey:cmaddVisitor,eventType,page:location.pathname,detail})}).catch(()=>{})}
-cmaddTrack('page_view');
-if(cmaddReturning) cmaddTrack('repeat_visit');
 updateCount();renderCart();
 document.getElementById('cartPanel').addEventListener('click',e=>{if(e.target.id==='cartPanel')closeCart()});
 document.querySelectorAll('.product').forEach(card=>card.addEventListener('click',e=>{if(e.target.closest('button'))return;cmaddTrack('product_view',card.dataset.name||card.querySelector('h3')?.textContent||'product')}));
