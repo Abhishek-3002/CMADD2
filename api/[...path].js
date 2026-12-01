@@ -31,7 +31,14 @@ module.exports = async (req,res) => {
    if(!customer||!mobile||!details)return json(res,400,{success:false,message:"Shop name, mobile and product list are required."});
    const tracking=id("CMD-ORD");const items=Array.isArray(b.items)?b.items.map(x=>({name:safe(x.name,200),quantity:Math.max(1,Math.min(9999,Number(x.quantity)||1))})):details.split(/\n/).filter(Boolean).map(line=>({name:safe(line,300),quantity:1}));
    const rows=await db("orders","POST",{tracking_id:tracking,customer_name:customer,medical_name:customer,mobile,order_details:details,order_items:items,status:"Received"});
-   await db("order_events","POST",{tracking_id:tracking,status:"Received",note:"Order request received"});
+   // The order row is the source of truth. A timeline-event failure must not
+   // turn a successfully saved order into a failed response (which can cause
+   // customers to retry and create duplicate orders).
+   try {
+    await db("order_events","POST",{tracking_id:tracking,status:"Received",note:"Order request received"});
+   } catch(eventError) {
+    console.error("CMADD order event warning:",eventError.message);
+   }
    return json(res,201,{success:true,tracking_id:tracking,order:(rows||[])[0]||null});
   }
   if(path==="/track-order"&&method==="GET"){const u=new URL(req.url,"https://cmadd2.invalid");const tracking=safe(u.searchParams.get("trackingId"),100);if(!tracking)return json(res,400,{success:false,message:"Tracking ID required"});const rows=await db("orders?select=tracking_id,customer_name,medical_name,status,created_at,updated_at,order_details&tracking_id=eq."+encodeURIComponent(tracking)+"&limit=1");if(!rows.length)return json(res,404,{success:false,message:"Order not found. Please check the Tracking ID."});const events=await db("order_events?select=status,note,created_at&tracking_id=eq."+encodeURIComponent(tracking)+"&order=created_at.desc");return json(res,200,{success:true,order:rows[0],events:events||[]})}
