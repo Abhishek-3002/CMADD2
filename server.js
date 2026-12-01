@@ -23,13 +23,38 @@ const server = http.createServer((req, res) => {
   const method = req.method || "GET";
   const pathname = new URL(req.url || "/", "http://localhost").pathname;
 
-  // Static-only deployment: old database API routes are deliberately not enabled.
+  // Route API requests to the shared CMADD API handler instead of returning
+  // the old static-site fallback message. Parse JSON bodies for POST/PATCH calls.
   if (pathname.startsWith("/api/")) {
-    res.writeHead(410, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-    res.end(JSON.stringify({
-      success: false,
-      message: "This is the simplified static website. Please send your request using the WhatsApp enquiry form."
-    }));
+    let rawBody = "";
+    req.on("data", chunk => {
+      rawBody += chunk;
+      if (rawBody.length > 1024 * 1024) {
+        res.writeHead(413, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ success: false, message: "Request body too large." }));
+        req.destroy();
+      }
+    });
+    req.on("end", async () => {
+      try {
+        if (rawBody) req.body = JSON.parse(rawBody);
+        else req.body = {};
+      } catch {
+        res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ success: false, message: "Invalid JSON request body." }));
+        return;
+      }
+      try {
+        const apiHandler = require("./api/[...path].js");
+        await apiHandler(req, res);
+      } catch (error) {
+        console.error("CMADD API router:", error);
+        if (!res.headersSent) {
+          res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+          res.end(JSON.stringify({ success: false, message: "Server error. Please try again." }));
+        }
+      }
+    });
     return;
   }
 
