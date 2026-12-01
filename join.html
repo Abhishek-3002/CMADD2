@@ -51,68 +51,126 @@
   </section>
 </main>\n
 <style>
-#connectSuccess{display:none;position:fixed;inset:0;z-index:999999;background:rgba(8,25,45,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#connectSuccess{display:none;position:fixed;inset:0;z-index:999999;background:rgba(8,25,45,.72);backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:14px;overflow-y:auto}
 #connectSuccess.show{display:flex;animation:connectFade .22s ease both}
-.connect-white-card{width:min(100%,520px);max-height:92vh;overflow:auto;background:#fff;border:1px solid #e5edf3;border-radius:24px;padding:clamp(22px,5vw,34px);box-shadow:0 24px 80px #0004;color:#173047}
-.connect-status{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:#dcfce7;color:#15803d;font-size:34px;font-weight:900}
-.connect-white-card h2{text-align:center;color:#123b5d;font-size:clamp(24px,5vw,32px);margin:8px 0}
-.connect-lead{text-align:center;color:#64748b;line-height:1.55;margin:0 0 18px}
-.connect-details{border:1px solid #e3eaf0;border-radius:15px;background:#fbfdff;padding:15px}
-.connect-detail{display:grid;grid-template-columns: minmax(105px,.8fr) 1.2fr;gap:10px;padding:10px 0;border-bottom:1px solid #e9eff4;font-size:14px;overflow-wrap:anywhere}
-.connect-detail:last-child{border-bottom:0}.connect-detail b{color:#526579}.connect-detail span{color:#173047;font-weight:650}
-.connect-share{width:100%;margin-top:18px;padding:15px;border:0;border-radius:13px;background:#16a34a;color:white;font-size:16px;font-weight:850;cursor:pointer}
-.connect-close{display:block;margin:12px auto 0;padding:10px 16px;border:0;background:transparent;color:#64748b;font-weight:700;cursor:pointer}
-@keyframes connectFade{from{opacity:0}to{opacity:1}}
-@media(max-width:420px){.connect-detail{grid-template-columns:1fr;gap:3px;padding:9px 0}}
+.connect-modal-wrap{width:min(100%,520px);max-height:94vh;overflow:auto}
+.connect-white-card{background:#fff;border:1px solid #e4ebf2;border-radius:25px;padding:clamp(16px,4vw,26px);box-shadow:0 24px 80px #0004;color:#173047}
+.connect-top{text-align:center;padding:4px 0 16px}.connect-status{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:#dcfce7;color:#15803d;font-size:29px;font-weight:900}
+.connect-top h2{color:#123b5d;font-size:clamp(22px,5vw,29px);margin:6px 0}.connect-lead{text-align:center;color:#64748b;line-height:1.5;margin:0}
+.connect-member-card{border:1px solid #dce6ef;border-radius:19px;overflow:hidden;background:#fff;box-shadow:0 10px 28px #123b5d12}
+.connect-card-head{padding:19px;background:linear-gradient(120deg,#102e50,#155b86);color:#fff}
+.connect-card-brand{font-size:11px;letter-spacing:1.7px;font-weight:850;color:#cce8ff}.connect-card-head h3{font-size:23px;margin:7px 0 3px;color:#fff}.connect-card-head p{font-size:12px;color:#d8eaff;margin:0}
+.connect-card-number{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 15px;background:#f0f7fc;border-bottom:1px solid #e3edf5}
+.connect-card-number small{font-size:10px;color:#61758a;font-weight:850;letter-spacing:1px}.connect-card-number strong{font-size:15px;color:#0d4b75;letter-spacing:.5px}
+.connect-card-body{padding:8px 15px 14px}.connect-detail{display:grid;grid-template-columns:115px minmax(0,1fr);gap:9px;padding:9px 0;border-bottom:1px solid #edf1f5;font-size:13px;overflow-wrap:anywhere}
+.connect-detail:last-child{border-bottom:0}.connect-detail b{color:#718096}.connect-detail span{color:#173047;font-weight:700}
+.connect-card-foot{padding:12px 15px;background:#f8fbfd;border-top:1px solid #e8eef3;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.connect-card-foot span{font-size:10px;color:#60758a;font-weight:750}.connect-verified{color:#15803d!important;font-weight:900}
+.connect-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.connect-action{border:0;border-radius:12px;padding:13px 10px;font-size:14px;font-weight:850;cursor:pointer}
+.connect-action.whatsapp{grid-column:1/-1;background:#16a34a;color:#fff}.connect-action.share{background:#eaf3ff;color:#15518a;border:1px solid #d4e5f8}.connect-action.download{background:#fff;color:#23465c;border:1px solid #dce6ef}
+.connect-close{display:block;margin:10px auto 0;padding:9px 15px;border:0;background:transparent;color:#64748b;font-weight:700;cursor:pointer}
+@keyframes connectFade{from{opacity:0}to{opacity:1}}@media(max-width:390px){.connect-detail{grid-template-columns:1fr;gap:2px;padding:8px 0}.connect-card-head{padding:16px}.connect-card-head h3{font-size:20px}}
 </style>
 <section id="connectSuccess" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
- <div class="connect-white-card">
-  <div class="connect-status" aria-hidden="true">✓</div>
-  <h2 id="connectTitle">CONNECTED TO CMADD!</h2>
-  <p class="connect-lead">Aapki details taiyar hain. Neeche apni details check karein aur WhatsApp par share karein.</p>
-  <div class="connect-details" id="connectDetails"></div>
-  <button type="button" class="connect-share" id="connectShare">🟢 Share on WhatsApp</button>
-  <button type="button" class="connect-close" id="connectClose">Close</button>
- </div>
-</section>
+<div class="connect-modal-wrap"><div class="connect-white-card">
+<div class="connect-top"><div class="connect-status">✓</div><h2 id="connectTitle">CONNECTED TO CMADD!</h2><p class="connect-lead">Aapka partner connection card taiyar hai. Details check karein, share ya download karein.</p></div>
+<div class="connect-member-card" id="connectMemberCard">
+<div class="connect-card-head"><div class="connect-card-brand">CHOUDHARY MEDICAL &amp; DRUG DISTRIBUTORS</div><h3>CMADD PARTNER CARD</h3><p>Medical Store Connection</p></div>
+<div class="connect-card-number"><small>CONNECTION CARD NO.</small><strong id="connectCardNumber"></strong></div>
+<div class="connect-card-body" id="connectDetails"></div>
+<div class="connect-card-foot"><span>PUGAL PHANTA, BIKANER</span><span class="connect-verified">✓ CONNECTION REQUEST</span></div>
+</div>
+<div class="connect-actions"><button type="button" class="connect-action whatsapp" id="connectShare">🟢 WhatsApp Details</button><button type="button" class="connect-action share" id="connectShareCard">↗ Share Card</button><button type="button" class="connect-action download" id="connectDownload">↓ Download Card</button></div>
+<button type="button" class="connect-close" id="connectClose">Close</button>
+</div></div></section>
 
 <footer><div class="footer-content"><div><h3>Choudhary Medical and Drug Distributors</h3><p>Pugal Phanta Bus Stand ke Samne, Bikaner</p></div><div><h4>Contact</h4><p>8000540156</p><p>choudharydistributors2024@gmail.com</p></div></div><div class="copyright">© 2026 Choudhary Medical and Drug Distributors. All Rights Reserved.</div></footer>
 <script src="script.js"></script>
 <script>
-let connectWhatsappUrl='';
-document.getElementById('joinCmaddForm').addEventListener('submit',function(event){
-  event.preventDefault();
-  if(!this.reportValidity()) return;
-  const data=new FormData(this);
-  const details=[
-    ['Name',String(data.get('name')).trim()],
-    ['Mobile Number',String(data.get('number')).trim()],
-    ['Medical Name',String(data.get('medical')).trim()],
-    ['Address',String(data.get('address')).trim()],
-    ['PIN Code',String(data.get('pin')).trim()],
-    ['Email',String(data.get('email')||'').trim()||'Not provided']
-  ];
-  document.getElementById('connectDetails').replaceChildren();
-  details.forEach(([label,value])=>{
-    const row=document.createElement('div');row.className='connect-detail';
-    const key=document.createElement('b');key.textContent=label;
-    const val=document.createElement('span');val.textContent=value;
-    row.append(key,val);document.getElementById('connectDetails').append(row);
+let connectWhatsappUrl='',connectCardNo='',connectCardDetails=[];
+function makeConnectCardPng(){
+ return new Promise((resolve,reject)=>{
+  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=900;
+  const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('Canvas unavailable'));return;}
+  ctx.fillStyle='#f1f6fb';ctx.fillRect(0,0,1200,900);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(55,45,1090,810,34);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.roundRect(55,45,1090,255,34);ctx.clip();
+  const grad=ctx.createLinearGradient(55,45,1145,250);grad.addColorStop(0,'#102e50');grad.addColorStop(1,'#17618e');ctx.fillStyle=grad;ctx.fillRect(55,45,1090,255);ctx.restore();
+  ctx.fillStyle='#cce8ff';ctx.font='bold 25px Arial';ctx.fillText('CHOUDHARY MEDICAL & DRUG DISTRIBUTORS',100,112);
+  ctx.fillStyle='#fff';ctx.font='bold 52px Arial';ctx.fillText('CMADD PARTNER CARD',100,185);
+  ctx.fillStyle='#d8eaff';ctx.font='26px Arial';ctx.fillText('Medical Store Connection',100,235);
+  ctx.fillStyle='#f0f7fc';ctx.fillRect(55,300,1090,100);
+  ctx.fillStyle='#61758a';ctx.font='bold 21px Arial';ctx.fillText('CONNECTION CARD NUMBER',100,340);
+  ctx.fillStyle='#0d4b75';ctx.font='bold 32px Arial';ctx.fillText(connectCardNo,100,380);
+  let y=455;
+  connectCardDetails.forEach(([label,value])=>{
+   ctx.fillStyle='#718096';ctx.font='bold 23px Arial';ctx.fillText(label.toUpperCase(),100,y);
+   ctx.fillStyle='#173047';ctx.font='bold 27px Arial';let line=String(value);
+   while(ctx.measureText(line).width>650&&line.length>5)line=line.slice(0,-1);
+   if(line!==String(value))line=line.slice(0,-1)+'…';
+   ctx.fillText(line,430,y);y+=65;
   });
-  const message=['🤝 *NEW CMADD PARTNER REGISTRATION*','',...details.map(([label,value])=>'*'+label+':* '+value),'','Please contact me regarding CMADD joining.','Sent from CMADD website.'].join('\\n');
-  connectWhatsappUrl='https://wa.me/918000540156?text='+encodeURIComponent(message);
-  document.getElementById('connectSuccess').classList.add('show');
-  document.body.style.overflow='hidden';
+  ctx.fillStyle='#f8fbfd';ctx.fillRect(55,790,1090,65);
+  ctx.fillStyle='#60758a';ctx.font='bold 19px Arial';ctx.fillText('PUGAL PHANTA, BIKANER',100,830);
+  ctx.fillStyle='#15803d';ctx.fillText('✓ CONNECTION REQUEST',820,830);
+  canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG creation failed')),'image/png');
+ });
+}
+document.getElementById('joinCmaddForm').addEventListener('submit',function(event){
+ event.preventDefault();if(!this.reportValidity())return;
+ const data=new FormData(this);
+ const datePart=new Date().toISOString().slice(0,10).replace(/-/g,'');
+ const randomPart=Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+ connectCardNo='CMADD-'+datePart+'-'+randomPart;
+ connectCardDetails=[
+  ['Name',String(data.get('name')).trim()],
+  ['Mobile Number',String(data.get('number')).trim()],
+  ['Medical Name',String(data.get('medical')).trim()],
+  ['Address',String(data.get('address')).trim()],
+  ['PIN Code',String(data.get('pin')).trim()],
+  ['Email',String(data.get('email')||'').trim()||'Not provided']
+ ];
+ document.getElementById('connectCardNumber').textContent=connectCardNo;
+ const holder=document.getElementById('connectDetails');holder.replaceChildren();
+ connectCardDetails.forEach(([label,value])=>{
+  const row=document.createElement('div');row.className='connect-detail';
+  const key=document.createElement('b');key.textContent=label;
+  const val=document.createElement('span');val.textContent=value;
+  row.append(key,val);holder.append(row);
+ });
+ const lines=[
+  '🤝 *CMADD – NEW MEDICAL STORE CONNECTION REQUEST*','',
+  'Namaste CMADD Team,',
+  'Mujhe CMADD ke saath apni medical store ko connect/register karwana hai. Kripya meri details verify karke aage ki process batayein.','',
+  '*Connection Card No.:* '+connectCardNo,
+  '*Name:* '+connectCardDetails[0][1],
+  '*Mobile Number:* '+connectCardDetails[1][1],
+  '*Medical / Shop Name:* '+connectCardDetails[2][1],
+  '*Shop Address:* '+connectCardDetails[3][1],
+  '*PIN Code:* '+connectCardDetails[4][1],
+  '*Email:* '+connectCardDetails[5][1],
+  '',
+  'Kripya mujhse sampark karein. Dhanyavaad.',
+  '_Sent through CMADD website._'
+ ];
+ connectWhatsappUrl='https://wa.me/918000540156?text='+encodeURIComponent(lines.join('\n'));
+ document.getElementById('connectSuccess').classList.add('show');document.body.style.overflow='hidden';
 });
 document.getElementById('connectShare').addEventListener('click',()=>{
-  if(connectWhatsappUrl) window.open(connectWhatsappUrl,'_blank','noopener,noreferrer');
+ if(connectWhatsappUrl)window.open(connectWhatsappUrl,'_blank','noopener,noreferrer');
 });
-document.getElementById('connectClose').addEventListener('click',()=>{
-  document.getElementById('connectSuccess').classList.remove('show');document.body.style.overflow='';
+document.getElementById('connectDownload').addEventListener('click',async()=>{
+ try{const blob=await makeConnectCardPng();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=connectCardNo+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(e){alert('Card download nahi ho paya. Dobara try karein.');}
 });
-document.getElementById('connectSuccess').addEventListener('click',event=>{
-  if(event.target.id==='connectSuccess'){event.currentTarget.classList.remove('show');document.body.style.overflow='';}
+document.getElementById('connectShareCard').addEventListener('click',async()=>{
+ try{
+  const blob=await makeConnectCardPng();const file=new File([blob],connectCardNo+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'CMADD Partner Card',text:'CMADD Connection Card No. '+connectCardNo});}
+  else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=connectCardNo+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('Card download ho gaya. WhatsApp chat me image attach karke share kar dein.');}
+ }catch(e){if(e.name!=='AbortError')alert('Card share nahi ho paya. Download option use karein.');}
 });
+document.getElementById('connectClose').addEventListener('click',()=>{document.getElementById('connectSuccess').classList.remove('show');document.body.style.overflow='';});
+document.getElementById('connectSuccess').addEventListener('click',event=>{if(event.target.id==='connectSuccess'){event.currentTarget.classList.remove('show');document.body.style.overflow='';}});
 </script>
 </body>
 </html>
