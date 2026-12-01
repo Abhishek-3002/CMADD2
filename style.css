@@ -367,3 +367,44 @@ footer {
   .shop-hours-bar strong{font-size:34px}
   .shop-hours-bar span:last-child{font-size:13px}
 }
+
+
+/* CMADD2 reliable mobile navigation */
+@media (max-width: 800px) {
+  .header, header.header { position: relative; }
+  .header nav, header nav {
+    display: none !important;
+  }
+  .header nav.cmadd-nav-open, header nav.cmadd-nav-open {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px !important;
+    gap: 4px !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 16px 42px rgba(15, 35, 55, .18);
+    z-index: 10050 !important;
+  }
+  .header nav.cmadd-nav-open a, header nav.cmadd-nav-open a {
+    display: block;
+    width: 100%;
+    padding: 12px 10px;
+    border-radius: 9px;
+    color: #123b5d;
+    text-decoration: none;
+  }
+  .header nav.cmadd-nav-open a:active, header nav.cmadd-nav-open a:active {
+    background: #eef5ff;
+  }
+  .menu-btn { position: relative; z-index: 10051; min-width: 44px; min-height: 44px; touch-action: manipulation; }
+}
+button, a { touch-action: manipulation; }
