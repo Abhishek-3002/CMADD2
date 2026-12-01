@@ -26,12 +26,12 @@
 <div class="field full"><label for="orderDetails">Products & Quantity *</label><textarea id="orderDetails" name="orderDetails" required placeholder="Product name — quantity"></textarea></div>
 <div class="field full"><label for="notes">Note (optional)</label><input id="notes" name="notes" placeholder="Delivery / pack-size preference, if any"></div>
 </div>
-<button class="submit" type="submit" id="submitOrder">Confirm Order</button>
-<p class="note">Aapka order save hone ke baad 3-second confirmation screen dikhegi. Uske baad WhatsApp share button milega.</p>
+<button class="submit" type="submit" id="submitOrder">Order Now</button>
+<p class="note">Order save hone ke baad 5-second confirmation popup dikhega. Phir WhatsApp share button par tap karein.</p>
 </form>
 </section><p class="footnote">Choudhary Medical and Drug Distributors • Pugal Phanta, Bikaner</p></main>
 <section id="orderSuccess" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-<div class="success-card"><div class="success-check" aria-hidden="true">✓</div><h2 id="successTitle">ORDER CONFIRMED!</h2><p>Your order request has been saved successfully.</p><span class="order-id" id="trackingId"></span><div class="order-summary" id="orderSummary"></div><p id="timerNote" class="timer-note">WhatsApp share option will appear in 3 seconds…</p><button id="shareOrder" class="share" type="button">🟢 Share Order on WhatsApp</button></div>
+<div class="success-card"><div class="success-check" aria-hidden="true">✓</div><h2 id="successTitle">ORDER CONFIRMED!</h2><p>Your order request has been saved successfully.</p><span class="order-id" id="trackingId"></span><div class="order-summary" id="orderSummary"></div><p id="timerNote" class="timer-note">Wait for 5 seconds…</p><button id="shareOrder" class="share" type="button">🟢 Share Order on WhatsApp</button></div>
 </section>
 <script>
 function repeatLastOrder(){try{const a=JSON.parse(localStorage.getItem("cmadd2-recent-orders")||"[]");if(!a.length){alert("Is device par previous order nahi mila.");return}const o=a[0];document.getElementById("medicalName").value=o.shop||"";document.getElementById("mobile").value=o.mobile||"";document.getElementById("orderDetails").value=o.details||"";document.getElementById("notes").value="Repeat of "+(o.tracking_id||"previous order")}catch(e){alert("Previous order load nahi ho paya.")}}
@@ -65,7 +65,16 @@ form.addEventListener("submit",async function(e){
   try{const old=JSON.parse(localStorage.getItem("cmadd2-recent-orders")||"[]");old.unshift({tracking_id:id,shop,mobile,details,created_at:new Date().toISOString()});localStorage.setItem("cmadd2-recent-orders",JSON.stringify(old.slice(0,10)))}catch(_){}
   document.getElementById("orderSuccess").classList.add("show");
   document.body.style.overflow="hidden";
-  window.setTimeout(()=>{document.getElementById("timerNote").textContent="Your order is ready to share.";document.getElementById("shareOrder").classList.add("visible")},3000);
+  let secondsLeft=5;
+  const timerNote=document.getElementById("timerNote");
+  timerNote.textContent="Wait for "+secondsLeft+" seconds…";
+  const countdown=window.setInterval(()=>{
+   secondsLeft--;
+   if(secondsLeft>0){timerNote.textContent="Wait for "+secondsLeft+" seconds…";return}
+   window.clearInterval(countdown);
+   timerNote.textContent="Your order is ready. Tap below to share on WhatsApp.";
+   document.getElementById("shareOrder").classList.add("visible");
+  },1000);
  }catch(err){alert(err.message||"Order save nahi ho paya. Please try again.");submitButton.disabled=false;submitButton.textContent="Confirm Order"}
 });
 document.getElementById("shareOrder").addEventListener("click",()=>{if(whatsappUrl)window.open(whatsappUrl,"_blank","noopener,noreferrer")});
