@@ -59,6 +59,29 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("keydown", event => { if (event.key === "Escape" && overlay.classList.contains("cmadd-open")) shut(); });
   }
 
+
+  // Live shop status uses India local time (10:00 AM–8:00 PM).
+  const updateShopHours = () => {
+    const status = document.getElementById("shopHoursStatus");
+    const indicator = document.getElementById("shopHoursIndicator");
+    const bar = document.getElementById("cmaddShopHoursBar");
+    if (!status || !indicator || !bar) return;
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    const hour = Number(parts.find(p => p.type === "hour").value);
+    const minute = Number(parts.find(p => p.type === "minute").value);
+    const open = hour * 60 + minute >= 600 && hour * 60 + minute < 1200;
+    status.textContent = open ? "OPEN NOW" : "CLOSED NOW";
+    status.style.color = open ? "#15803d" : "#dc2626";
+    bar.style.background = open ? "#f0fdf4" : "#fef2f2";
+    bar.style.borderColor = open ? "#86efac" : "#fca5a5";
+    indicator.style.background = open ? "#16a34a" : "#dc2626";
+    indicator.style.boxShadow = open ? "0 0 0 5px #16a34a22" : "0 0 0 5px #dc262622";
+  };
+  updateShopHours();
+  window.setInterval(updateShopHours, 60000);
+
   // Normalize telephone and WhatsApp actions for mobile Safari.
   document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]').forEach(link => {
     link.setAttribute("rel", "noopener noreferrer");
