@@ -1720,8 +1720,7 @@ footer p{margin-top:7px;opacity:.85}
 
 <script>
 let cart={};
-try { cart=JSON.parse(localStorage.getItem('cmadd2-enquiry-cart')||'{}')||{}; } catch(e) { cart={}; }
-function saveCart(){try{localStorage.setItem('cmadd2-enquiry-cart',JSON.stringify(cart));}catch(e){}}
+function saveCart(){}
 function changeQty(btn,delta){
   const span=btn.parentElement.querySelector('span');
   let q=Math.max(1,parseInt(span.textContent,10)+delta);
