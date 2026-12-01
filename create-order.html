@@ -18,7 +18,7 @@
 <main class="wrap"><section class="card" id="orderCard">
 <span class="tag">QUICK • SIMPLE • SECURE</span>
 <h1>📦 Create an Order</h1>
-<p>Apni medical shop details aur selected products check karein. Order submit hote hi request CMADD2 order system mein save hogi.</p>
+<p>Apni medical shop details aur selected products check karein. Order submit karte hi aapka message WhatsApp par bhejne ke liye ready ho jayega. Koi database saving nahi hogi.</p>
 <form id="orderForm">
 <div class="grid">
 <div class="field"><label for="medicalName">Medical / Shop Name *</label><input id="medicalName" name="medicalName" required autocomplete="organization" placeholder="Your shop name"></div>
@@ -27,56 +27,48 @@
 <div class="field full"><label for="notes">Note (optional)</label><input id="notes" name="notes" placeholder="Delivery / pack-size preference, if any"></div>
 </div>
 <button class="submit" type="submit" id="submitOrder">Order Now</button>
-<p class="note">Order save hone ke baad 5-second confirmation popup dikhega. Phir WhatsApp share button par tap karein.</p><p id="orderError" class="error-inline" role="alert" aria-live="polite"></p>
+<p class="note">Submit ke baad 5-second confirmation popup dikhega. Phir WhatsApp button par tap karke order bhejein.</p><p id="orderError" class="error-inline" role="alert" aria-live="polite"></p>
 </form>
 </section><p class="footnote">Choudhary Medical and Drug Distributors • Pugal Phanta, Bikaner</p></main>
 <section id="orderSuccess" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-<div class="success-card"><div class="success-check" aria-hidden="true">✓</div><h2 id="successTitle">ORDER CONFIRMED!</h2><p>Your order request has been saved successfully.</p><span class="order-id" id="trackingId"></span><div class="order-summary" id="orderSummary"></div><p id="timerNote" class="timer-note">Wait for 5 seconds…</p><button id="shareOrder" class="share" type="button">🟢 Share Order on WhatsApp</button></div>
+<div class="success-card"><div class="success-check" aria-hidden="true">✓</div><h2 id="successTitle">ORDER CONFIRMED!</h2><p>Your order message is ready. It has not been saved to any database.</p><span class="order-id" id="trackingId"></span><div class="order-summary" id="orderSummary"></div><p id="timerNote" class="timer-note">Wait for 5 seconds…</p><button id="shareOrder" class="share" type="button">🟢 Share Order on WhatsApp</button></div>
 </section>
 <script>
-function repeatLastOrder(){try{const a=JSON.parse(localStorage.getItem("cmadd2-recent-orders")||"[]");if(!a.length){alert("Is device par previous order nahi mila.");return}const o=a[0];document.getElementById("medicalName").value=o.shop||"";document.getElementById("mobile").value=o.mobile||"";document.getElementById("orderDetails").value=o.details||"";document.getElementById("notes").value="Repeat of "+(o.tracking_id||"previous order")}catch(e){alert("Previous order load nahi ho paya.")}}
 const params=new URLSearchParams(location.search);
 const cartItems=params.get("items")||"";
-const enquiryId=params.get("enquiryId")||"";
 if(cartItems)document.getElementById("orderDetails").value=cartItems;
 const form=document.getElementById("orderForm");
 const submitButton=document.getElementById("submitOrder");
 let orderSubmitted=false,whatsappUrl="";
-form.addEventListener("submit",async function(e){
+form.addEventListener("submit",function(e){
  e.preventDefault();
  if(orderSubmitted||!form.reportValidity())return;
  const shop=document.getElementById("medicalName").value.trim();
  const mobile=document.getElementById("mobile").value.trim();
  const details=document.getElementById("orderDetails").value.trim();
  const notes=document.getElementById("notes").value.trim();
- const lines=details.split(/\n/).map(x=>x.trim()).filter(Boolean);
- const items=lines.map(line=>{const m=line.match(/^(.*?)\s*(?:—|-|×)\s*(\d+)\s*(?:unit\(s\))?$/i);return {name:(m?m[1]:line).trim(),quantity:m?Math.max(1,Number(m[2])||1):1}});
- document.getElementById("orderError").classList.remove("show");document.getElementById("orderError").textContent="";
- submitButton.disabled=true;submitButton.textContent="Saving order…";
- try{
-  const response=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer_name:shop,mobile,order_details:details,items})});
-  const data=await response.json();
-  if(!response.ok||!data.success||!data.tracking_id)throw new Error(data.message||"Order could not be saved.");
-  orderSubmitted=true;
-  const id=data.tracking_id;
-  document.getElementById("trackingId").textContent="Order ID: "+id;
-  document.getElementById("orderSummary").textContent="Shop: "+shop+"\nMobile: "+mobile+"\nProducts:\n"+details+(notes?"\nNote: "+notes:"");
-  const message=["📦 *CMADD2 — ORDER CONFIRMED*","*Order ID:* "+id,enquiryId?"*Enquiry ID:* "+enquiryId:"","*Customer / Shop:* "+shop,"*Mobile:* "+mobile,"*Products & Quantity:*",details,notes?"*Note:* "+notes:"","Please confirm availability and share order updates."]; 
-  whatsappUrl="https://wa.me/918000540156?text="+encodeURIComponent(message.filter(Boolean).join("\n"));
-  try{const old=JSON.parse(localStorage.getItem("cmadd2-recent-orders")||"[]");old.unshift({tracking_id:id,shop,mobile,details,created_at:new Date().toISOString()});localStorage.setItem("cmadd2-recent-orders",JSON.stringify(old.slice(0,10)))}catch(_){}
-  document.getElementById("orderSuccess").classList.add("show");
-  document.body.style.overflow="hidden";
-  let secondsLeft=5;
-  const timerNote=document.getElementById("timerNote");
-  timerNote.textContent="Wait for "+secondsLeft+" seconds…";
-  const countdown=window.setInterval(()=>{
-   secondsLeft--;
-   if(secondsLeft>0){timerNote.textContent="Wait for "+secondsLeft+" seconds…";return}
-   window.clearInterval(countdown);
-   timerNote.textContent="Your order is ready. Tap below to share on WhatsApp.";
-   document.getElementById("shareOrder").classList.add("visible");
-  },1000);
- }catch(err){const errorBox=document.getElementById("orderError");errorBox.textContent=(err.message||"Order save nahi ho paya. Please try again.")+" Please try again later or contact CMADD.";errorBox.classList.add("show");submitButton.disabled=false;submitButton.textContent="Order Now"}
+ if(!shop||!mobile||!details)return;
+ document.getElementById("orderError").classList.remove("show");
+ document.getElementById("orderError").textContent="";
+ orderSubmitted=true;
+ submitButton.disabled=true;
+ submitButton.textContent="Preparing WhatsApp message…";
+ document.getElementById("trackingId").textContent="CMADD2 WhatsApp Order";
+ document.getElementById("orderSummary").textContent="Shop: "+shop+"\nMobile: "+mobile+"\nProducts:\n"+details+(notes?"\nNote: "+notes:"");
+ const message=["📦 *CMADD2 — NEW ORDER*","*Customer / Shop:* "+shop,"*Mobile:* "+mobile,"*Products & Quantity:*",details,notes?"*Note:* "+notes:"","Please confirm availability and share order updates."];
+ whatsappUrl="https://wa.me/918000540156?text="+encodeURIComponent(message.filter(Boolean).join("\n"));
+ document.getElementById("orderSuccess").classList.add("show");
+ document.body.style.overflow="hidden";
+ let secondsLeft=5;
+ const timerNote=document.getElementById("timerNote");
+ timerNote.textContent="Wait for "+secondsLeft+" seconds…";
+ const countdown=window.setInterval(()=>{
+  secondsLeft--;
+  if(secondsLeft>0){timerNote.textContent="Wait for "+secondsLeft+" seconds…";return}
+  window.clearInterval(countdown);
+  timerNote.textContent="Your message is ready. Tap below to send it on WhatsApp.";
+  document.getElementById("shareOrder").classList.add("visible");
+ },1000);
 });
 document.getElementById("shareOrder").addEventListener("click",()=>{if(whatsappUrl)window.open(whatsappUrl,"_blank","noopener,noreferrer")});
 </script>
