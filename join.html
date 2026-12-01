@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b5d">
+<title>Join CMADD | Medical Store Registration</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion-theme.css?v=5">
+<style>
+.join-section{min-height:75vh;padding:52px 16px;background:linear-gradient(135deg,#eff7ff,#f7fffb)}
+.join-card{max-width:760px;margin:auto;padding:clamp(22px,4vw,42px);background:#fff;border:1px solid #dcebf2;border-radius:24px;box-shadow:0 18px 55px #123b5d18}
+.join-eyebrow{font-size:12px;font-weight:850;letter-spacing:2px;color:#16875b}
+.join-card h1{margin:9px 0;color:#123b5d;font-size:clamp(28px,5vw,40px)}
+.join-card>p{color:#64748b;line-height:1.65;margin-bottom:24px}
+.join-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.join-field{display:flex;flex-direction:column;gap:7px}
+.join-field.full{grid-column:1/-1}
+.join-field label{font-size:13px;font-weight:750;color:#23465c}
+.join-field input,.join-field textarea{width:100%;padding:13px 14px;border:1px solid #d5e1e8;border-radius:12px;background:#fbfdff;font:inherit;outline:none}
+.join-field input:focus,.join-field textarea:focus{border-color:#0866ff;box-shadow:0 0 0 4px #0866ff18}
+.join-field textarea{min-height:85px;resize:vertical}
+.join-submit{width:100%;margin-top:20px;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,#16a34a,#087443);color:#fff;font-size:16px;font-weight:850;cursor:pointer;box-shadow:0 9px 24px #16a34a30}
+.join-note{margin-top:12px;text-align:center;color:#64748b;font-size:12px}
+@media(max-width:600px){.join-grid{grid-template-columns:1fr}.join-field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="index.html" style="text-decoration:none">Choudhary Medical<br><span>and Drug Distributors</span></a>
+  <nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="join.html" aria-current="page">Join CMADD</a><a href="contact.html">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
+</header>
+<main class="join-section">
+  <section class="join-card">
+    <span class="join-eyebrow">MEDICAL STORE PARTNER REGISTRATION</span>
+    <h1>🤝 Join CMADD</h1>
+    <p>CMADD ke saath business partner banne ke liye neeche apni details bharein. Submit karne par WhatsApp par registration message ready ho jayega.</p>
+    <form id="joinCmaddForm">
+      <div class="join-grid">
+        <div class="join-field"><label for="joinName">Name *</label><input id="joinName" name="name" autocomplete="name" required maxlength="80" placeholder="Your full name"></div>
+        <div class="join-field"><label for="joinNumber">Mobile Number *</label><input id="joinNumber" name="number" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></div>
+        <div class="join-field full"><label for="joinMedical">Medical Name *</label><input id="joinMedical" name="medical" required maxlength="120" placeholder="Medical store / business name"></div>
+        <div class="join-field full"><label for="joinAddress">Full Address *</label><textarea id="joinAddress" name="address" required maxlength="300" placeholder="Shop address, area, city and landmark"></textarea></div>
+        <div class="join-field"><label for="joinPin">PIN Code *</label><input id="joinPin" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN code"></div>
+        <div class="join-field"><label for="joinEmail">Email *</label><input id="joinEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="your@email.com"></div>
+      </div>
+      <button class="join-submit" type="submit">Send Registration on WhatsApp →</button>
+      <p class="join-note">WhatsApp will open to 8000540156 with your details. Press Send in WhatsApp to submit your registration.</p>
+    </form>
+  </section>
+</main>
+<footer><div class="footer-content"><div><h3>Choudhary Medical and Drug Distributors</h3><p>Pugal Phanta Bus Stand ke Samne, Bikaner</p></div><div><h4>Contact</h4><p>8000540156</p><p>choudharydistributors2024@gmail.com</p></div></div><div class="copyright">© 2026 Choudhary Medical and Drug Distributors. All Rights Reserved.</div></footer>
+<script src="script.js"></script>
+<script>
+document.getElementById('joinCmaddForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!this.reportValidity()) return;
+  const data=new FormData(this);
+  const message=[
+    '🤝 *NEW CMADD PARTNER REGISTRATION*','',
+    '*Name:* '+String(data.get('name')).trim(),
+    '*Mobile Number:* '+String(data.get('number')).trim(),
+    '*Medical Name:* '+String(data.get('medical')).trim(),
+    '*Address:* '+String(data.get('address')).trim(),
+    '*PIN Code:* '+String(data.get('pin')).trim(),
+    '*Email:* '+String(data.get('email')).trim(),
+    '',
+    'Please contact me regarding CMADD joining.',
+    'Sent from CMADD website.'
+  ].join('\n');
+  window.location.href='https://wa.me/918000540156?text='+encodeURIComponent(message);
+});
+</script>
+</body>
+</html>
