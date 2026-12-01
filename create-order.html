@@ -76,7 +76,7 @@ form.addEventListener("submit",async function(e){
    timerNote.textContent="Your order is ready. Tap below to share on WhatsApp.";
    document.getElementById("shareOrder").classList.add("visible");
   },1000);
- }catch(err){alert(err.message||"Order save nahi ho paya. Please try again.");submitButton.disabled=false;submitButton.textContent="Confirm Order"}
+ }catch(err){const errorBox=document.getElementById("orderError");errorBox.textContent=(err.message||"Order save nahi ho paya. Please try again.")+" Please try again later or contact CMADD.";errorBox.classList.add("show");submitButton.disabled=false;submitButton.textContent="Order Now"}
 });
 document.getElementById("shareOrder").addEventListener("click",()=>{if(whatsappUrl)window.open(whatsappUrl,"_blank","noopener,noreferrer")});
 </script>
