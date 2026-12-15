@@ -23,7 +23,7 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
   const rating=String(d.get('rating')).split('/')[0];
   const message=String(d.get('message')).trim();
   const lines=['*CMADD - Feedback*','', '*Your Name:* '+customerName,'*Medical / Shop Name:* '+medicalName,'*Mobile:* '+mobile,'*Rating:* '+rating+'/5','*Your Feedback:* '+message,'','Sent from CMADD website.'];
-  const url='https://wa.me/918000540156?text='+encodeURIComponent(lines.join('\n'));
+  const url='https://wa.me/919828881312?text='+encodeURIComponent(lines.join('\n'));
   // Open synchronously inside the tap handler so iPhone Safari does not block it.
   const wa=window.open(url,'_blank');
   if(!wa) window.location.href=url;
