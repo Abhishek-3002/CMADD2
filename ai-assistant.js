@@ -81,7 +81,7 @@
       "",
       "Please help verify and resolve this request."
     ].join("\n");
-    window.open("https://wa.me/918000540156?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    window.open("https://wa.me/919828881312?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   }
   root.querySelector(".cm-ai-wa").addEventListener("click", shareWhatsApp);
 
