@@ -68,7 +68,7 @@ form.addEventListener("submit",function(e){
  orderSubmitted=true;submitButton.disabled=true;submitButton.textContent="ऑर्डर तैयार हो रहा है…";
  document.getElementById("orderSummary").textContent="दुकान: "+shop+"\nमोबाइल: "+mobile+"\nसामान:\n"+details+(notes?"\nअन्य जानकारी: "+notes:"");
  const message=["📦 *CMADD — नया ऑर्डर*","*Medical / Shop Name:* "+shop,"*Mobile Number:* "+mobile,"*Location / Address:* "+address,"*सामान, मात्रा और Packing:*",details,notes?"*अन्य जानकारी:* "+notes:"","CMADD टीम कृपया उपलब्धता और आगे की जानकारी साझा करें।"];
- whatsappUrl="https://wa.me/918000540156?text="+encodeURIComponent(message.filter(Boolean).join("\n"));
+ whatsappUrl="https://wa.me/919828881312?text="+encodeURIComponent(message.filter(Boolean).join("\n"));
  document.getElementById("orderSuccess").classList.add("show");document.body.style.overflow="hidden";
  let secondsLeft=5;const timerNote=document.getElementById("timerNote");timerNote.textContent="कृपया "+secondsLeft+" सेकंड प्रतीक्षा करें…";
  const countdown=window.setInterval(()=>{secondsLeft--;if(secondsLeft>0){timerNote.textContent="कृपया "+secondsLeft+" सेकंड प्रतीक्षा करें…";return;}window.clearInterval(countdown);timerNote.textContent="अब नीचे दिए बटन से WhatsApp पर ऑर्डर भेजें।";document.getElementById("shareOrder").classList.add("visible");},1000);
