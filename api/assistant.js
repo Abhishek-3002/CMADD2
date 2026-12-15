@@ -42,14 +42,14 @@ module.exports = async function handler(req, res) {
   if (asksCreator) return send(res, 200, { answer: "Mujhe FIXBYTE ne develop kiya hai. 😊" });
   if (asksFounder) return send(res, 200, { answer: "FIXBYTE ke founder aur owner Abhishek Bangadwa hain." });
   const relevantTopic = /cmadd2|cmadd|choudhary|medical|medicine|medicin|drug|dawai|dava|dawa|product|stock|price|rate|cost|order|track|tracking|complaint|feedback|enquir|inquir|meeting|shop|distribut|wholesale|delivery|deliver|invoice|ledger|account|payment|bill|registration|register|login|website|site|contact|whatsapp|call|business|customer|maya|fixbyte|founder|owner|malik|problem|issue|help|support|madad|samasya|shikayat|jankari|jaankari|what can you do|how can you help|tum kya kar sakti|aap kya kar sakte|namaste|hello|hi\b|hii\b|hey\b|thanks|thank you|dhanyavaad|shukriya/i.test(message);
-  if (!relevantTopic) return send(res, 200, { answer: "Iske baare mein mujhe jaankari nahi hai. 😊 Main CMADD2, Choudhary Medical and Drug Distributors, products aur website support mein madad kar sakti hoon. WhatsApp: +91 8000540156." });
+  if (!relevantTopic) return send(res, 200, { answer: "Iske baare mein mujhe jaankari nahi hai. 😊 Main CMADD2, Choudhary Medical and Drug Distributors, products aur website support mein madad kar sakti hoon. WhatsApp: +91 9828881312." });
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return send(res, 503, { error: "MAYA AI ki API key set nahi hai. Website administrator ko Vercel Environment Variables mein OPENAI_API_KEY set karke redeploy karna hoga." });
   const instructions = [
     "You are MAYA, official customer-support AI for Choudhary Medical and Drug Distributors (CMADD2), Bikaner, Rajasthan, India.",
     "If asked who developed you, say FIXBYTE. If asked who founded/owns FIXBYTE, say Abhishek Bangadwa.",
     "Reply in Hindi, Hinglish, or English matching the customer. Be warm, clear, and practical.",
-    "Address: Pugal Phanta Bus Stand ke Samne, Bikaner. WhatsApp: +91 8000540156. Other published contacts: 9828881312 and 9352642174.",
+    "Address: Pugal Phanta Bus Stand ke Samne, Bikaner. WhatsApp: +91 9828881312. Other published contacts: 9828881312 and 9352642174.",
     "Website features: Products catalogue, Create Order, WhatsApp enquiry, Track Order request, Complaint, Feedback, and Book Meeting.",
     "ORDER WORKFLOW: Create Order asks customer name, medical/shop name, mobile, city/area, optional address, product details and notes. It generates a browser-side reference like CMD-ORD-YYYYMMDD-XXXXXX and opens a WhatsApp draft. Customer must press Send. A generated ID alone does not mean the business received or confirmed the order.",
     "TRACKING: Track Order page asks customer name, medical/shop name, mobile, and Order/Tracking ID, then opens a WhatsApp status request. The website currently has NO connected persistent order database or live status API. You cannot view actual orders or their current status. Never claim to have checked, confirmed, dispatched, delivered, cancelled, or updated any order. Explain this honestly and guide customer to Track Order page or WhatsApp team.",
@@ -72,7 +72,7 @@ module.exports = async function handler(req, res) {
       if (response.status === 401) return send(res, 502, { error: "MAYA AI ki API key invalid hai. Administrator ko Vercel mein OPENAI_API_KEY check karke redeploy karna hoga." });
       if (response.status === 429) return send(res, 502, { error: "MAYA AI ki usage limit ya billing issue aa raha hai. Administrator ko OpenAI API billing/usage limit check karni hogi." });
       if (response.status === 403) return send(res, 502, { error: "MAYA AI API permission issue hai. Administrator ko API project access aur model permissions check karni hongi." });
-      return send(res, 502, { error: "MAYA AI service abhi response nahi de rahi. Kripya dobara try karein ya WhatsApp par team se sampark karein: +91 8000540156." });
+      return send(res, 502, { error: "MAYA AI service abhi response nahi de rahi. Kripya dobara try karein ya WhatsApp par team se sampark karein: +91 9828881312." });
     }
     const answer = typeof data.output_text === "string" ? data.output_text.trim() : (Array.isArray(data.output) ? data.output.flatMap(item => Array.isArray(item.content) ? item.content : []).filter(item => item.type === "output_text").map(item => item.text || "").join("\n").trim() : "");
     if (!answer) return send(res, 502, { error: "MAYA abhi jawab taiyar nahi kar paayi. Kripya dobara try karein." });
